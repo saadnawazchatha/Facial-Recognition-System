@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Downloaded AI models
+models/
+*.onnx
+*.pth
+*.pt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+.env.*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Biometric and attendance data
+datasets/
+face_embeddings/
+attendance_data/
+*.db
+*.sqlite3
