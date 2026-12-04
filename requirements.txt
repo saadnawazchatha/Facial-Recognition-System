@@ -1,3 +1,15 @@
+# Webcam capture, preprocessing and drawing (Python 3.12).
 numpy==2.2.6
 opencv-python==4.12.0.88
+
+# This CUDA 12 build also includes the CPU execution provider.
 onnxruntime-gpu[cuda,cudnn]==1.22.0
+
+# Pin the NVIDIA runtime libraries together for reproducible GPU setup.
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-nvjitlink-cu12==12.9.86
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cufft-cu12==11.4.1.4
+nvidia-curand-cu12==10.3.10.19
+nvidia-cudnn-cu12==9.29.0.40

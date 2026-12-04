@@ -1,9 +1,10 @@
+import argparse
 import time
 import cv2
 from detection import SCRFDDetector
-def main():
+def main(*, use_cuda=True):
     # Initialize SCRFD face detector
-    detector = SCRFDDetector()
+    detector = SCRFDDetector(use_cuda=use_cuda)
     # Open the default camera
     camera = cv2.VideoCapture(0)
     if not camera.isOpened():
@@ -77,4 +78,9 @@ def main():
         cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Run SCRFD face detection on the webcam.")
+    parser.add_argument(
+        "--cpu", action="store_true",
+        help="Use the CPU. By default the detector tries NVIDIA CUDA first.",
+    )
+    main(use_cuda=not parser.parse_args().cpu)

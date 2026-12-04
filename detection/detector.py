@@ -12,7 +12,9 @@ class SCRFDDetector:
         self,
         input_size=INPUT_SIZE,
         confidence_threshold=CONFIDENCE_THRESHOLD,
-        nms_threshold=NMS_THRESHOLD
+        nms_threshold=NMS_THRESHOLD,
+        *,
+        use_cuda=True,
     ):
         self.input_size = tuple(input_size)
         self.confidence_threshold = confidence_threshold
@@ -29,7 +31,8 @@ class SCRFDDetector:
         # Initialize the inference runtime
         self.runtime = ONNXRuntime(
             self.model_path,
-            self.input_size
+            self.input_size,
+            use_cuda=use_cuda,
         )
         # Validate SCRFD model output structure
         if len(self.runtime.session.get_outputs()) not in (6, 9):
