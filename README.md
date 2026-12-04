@@ -45,18 +45,34 @@ The system is currently in its initial development phase, with SCRFD-based face 
 
 ## Proposed System Workflow
 
-```mermaid
-flowchart TD
-    A[Flutter mobile application] --> B[Backend API]
-    B --> C[SCRFD face detection]
-    C --> D[Anti-spoofing and liveness detection]
-    D --> E{Liveness verified?}
-    E -->|No| F[Reject or retry]
-    E -->|Yes| G[Facial recognition]
-    G --> H{Identity verified?}
-    H -->|No| F
-    H -->|Yes| I[Record attendance]
-    I --> J[Return attendance status to app]
+```text
+Flutter Mobile Application
+            │
+            ▼
+       Backend API
+            │
+            ▼
+    SCRFD Face Detection
+            │
+            ▼
+ Anti-Spoofing / Liveness Detection
+            │
+            ▼
+    Liveness Verified? ─── No ──► Reject / Retry
+            │
+           Yes
+            ▼
+     Facial Recognition
+            │
+            ▼
+    Identity Verified? ─── No ──► Reject / Retry
+            │
+           Yes
+            ▼
+     Record Attendance
+            │
+            ▼
+ Return Attendance Status to App
 ```
 
 The above workflow represents the planned end-to-end system. Currently, only the local face detection component is implemented; the HTTP API and mobile application are not yet available.
